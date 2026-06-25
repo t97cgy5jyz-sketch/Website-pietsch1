@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Pietsch Bauwerkserhaltung – Fachbetrieb gegen Feuchtigkeit in Schenefeld & Hamburg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --color-bg:#f4f2ef;--color-surface:#faf9f7;--color-surface-2:#efede8;--color-surface-3:#e6e3db;
+      --color-border:rgba(40,32,18,.1);--color-text:#1e1a12;--color-text-muted:#6b6251;--color-text-faint:#b0a898;
+      --color-primary:#c47a1e;--color-primary-hover:#a86518;--color-primary-soft:rgba(196,122,30,.12);
+      --color-dark:#1a1612;--color-dark-surface:#252118;--color-dark-surface-2:#2f2a22;
+      --shadow-sm:0 2px 8px rgba(30,22,10,.06);--shadow-md:0 8px 32px rgba(30,22,10,.10);--shadow-lg:0 20px 60px rgba(30,22,10,.14);
+      --font-body:'Manrope',system-ui,sans-serif;--font-display:'Playfair Display',Georgia,serif;
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+      --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+      --text-hero:clamp(2.8rem,.5rem + 6.5vw,6.5rem);
+      --sp1:.25rem;--sp2:.5rem;--sp3:.75rem;--sp4:1rem;--sp5:1.25rem;--sp6:1.5rem;--sp8:2rem;
+      --sp10:2.5rem;--sp12:3rem;--sp16:4rem;--sp20:5rem;--sp24:6rem;
+      --r-sm:.5rem;--r-md:.875rem;--r-lg:1.25rem;--r-xl:1.75rem;--r-full:9999px;
+      --ease:220ms cubic-bezier(.16,1,.3,1);--content:1180px;
+    }
+    [data-theme="dark"]{
+      --color-bg:#141210;--color-surface:#1c1914;--color-surface-2:#23201a;--color-surface-3:#2c2820;
+      --color-border:rgba(255,220,150,.07);--color-text:#f0ead8;--color-text-muted:#c2b89a;--color-text-faint:#6b6251;
+      --color-primary:#e09840;--color-primary-hover:#f0aa50;--color-primary-soft:rgba(224,152,64,.15);
+      --shadow-sm:0 2px 8px rgba(0,0,0,.2);--shadow-md:0 8px 32px rgba(0,0,0,.32);--shadow-lg:0 20px 60px rgba(0,0,0,.45);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:none;text-size-adjust:none}
+    body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.65;color:var(--color-text);background:var(--color-bg);overflow-x:hidden}
+    img,svg{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer;border:none;background:none}
+    h1,h2,h3,h4{line-height:1.1;text-wrap:balance}
+    p,li{text-wrap:pretty;max-width:72ch}
+    ::selection{background:var(--color-primary-soft)}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--r-sm)}
+    .skip{position:absolute;left:-9999px}.skip:focus{left:var(--sp4);top:var(--sp4);background:var(--color-surface);padding:var(--sp3);border-radius:var(--r-sm);z-index:999}
+    .wrap{width:min(calc(100% - 2rem),var(--content));margin-inline:auto}
+
+    /* HEADER */
+    .hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--color-bg) 85%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--color-border)}
+    .hdr-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--sp4);padding:var(--sp4) 0;flex-wrap:wrap}
+    .logo{display:flex;align-items:center;gap:var(--sp3);font-weight:800;font-size:var(--text-sm)}
+    .logo-mark{width:40px;height:40px;border-radius:12px;background:var(--color-dark);display:grid;place-items:center;flex-shrink:0}
+    .logo-mark svg{width:22px;height:22px;color:var(--color-primary)}
+    nav{display:flex;align-items:center;gap:var(--sp5)}
+    nav a{font-size:var(--text-sm);color:var(--color-text-muted);transition:color var(--ease)}
+    nav a:hover{color:var(--color-text)}
+    .hdr-actions{display:flex;align-items:center;gap:var(--sp3)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--sp5);border-radius:var(--r-full);font-weight:700;font-size:var(--text-sm);transition:background var(--ease),transform var(--ease),box-shadow var(--ease),color var(--ease)}
+    .btn-primary{background:var(--color-primary);color:#fff;box-shadow:var(--shadow-sm)}
+    .btn-primary:hover{background:var(--color-primary-hover);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+    .btn-ghost{border:1px solid var(--color-border);color:var(--color-text-muted)}
+    .btn-ghost:hover{color:var(--color-text);background:var(--color-surface-2)}
+    .theme-btn{width:44px;height:44px;border-radius:var(--r-full);background:var(--color-surface);border:1px solid var(--color-border);display:grid;place-items:center}
+
+    /* HERO */
+    .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;padding:var(--sp20) 0}
+    .hero-bg{position:absolute;inset:0;background:var(--color-dark);z-index:0}
+    .hero-texture{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");z-index:0}
+    .hero-gradient{position:absolute;inset:0;background:linear-gradient(135deg,rgba(196,122,30,.18) 0%,transparent 55%);z-index:0}
+    .hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--sp10);align-items:center}
+    .hero-badge{display:inline-flex;align-items:center;gap:var(--sp2);padding:.4rem .9rem;border-radius:var(--r-full);background:color-mix(in srgb,var(--color-primary) 18%,transparent);border:1px solid color-mix(in srgb,var(--color-primary) 30%,transparent);color:var(--color-primary);font-size:var(--text-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:var(--sp5)}
+    .hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--color-primary);animation:blink 2s ease infinite}
+    h1{font-family:var(--font-display);font-size:var(--text-hero);color:#fff;letter-spacing:-.03em;margin-bottom:var(--sp5)}
+    .hero-sub{font-size:var(--text-lg);color:rgba(240,234,216,.7);margin-bottom:var(--sp8);max-width:52ch}
+    .hero-ctas{display:flex;flex-wrap:wrap;gap:var(--sp3)}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp4);margin-top:var(--sp8)}
+    .hero-stat{padding:var(--sp5);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg)}
+    .hero-stat strong{display:block;font-size:var(--text-xl);font-family:var(--font-display);color:var(--color-primary)}
+    .hero-stat span{font-size:var(--text-xs);color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em}
+    .hero-visual{position:relative}
+    .hero-card-stack{position:relative;height:500px}
+    .hcard{position:absolute;border-radius:28px;padding:var(--sp6);background:var(--color-dark-surface);border:1px solid rgba(255,255,255,.06);box-shadow:var(--shadow-lg)}
+    .hcard-main{inset:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:linear-gradient(180deg,rgba(26,22,18,0) 30%,rgba(26,22,18,.97) 100%)}
+    .hcard-main-bg{position:absolute;inset:0;background:linear-gradient(135deg,#2a2218,#1a1612);opacity:.9;z-index:0}
+    .hcard-main-pattern{position:absolute;inset:0;z-index:0;overflow:hidden}
+    .hcard-main-pattern svg{width:100%;height:100%;opacity:.12}
+    .hcard-main-content{position:relative;z-index:1}
+    .hcard-float{width:220px;right:-2rem;top:-1.5rem;animation:float 8s ease-in-out infinite;z-index:2}
+    .hcard-float2{width:200px;right:1rem;bottom:-1rem;animation:float 10s ease-in-out infinite;animation-delay:1.5s;z-index:2}
+    .cert-badge{display:flex;align-items:center;gap:var(--sp3);padding:var(--sp4);background:var(--color-dark-surface-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg)}
+    .cert-icon{width:44px;height:44px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--color-primary-soft);flex-shrink:0}
+    .cert-icon svg{width:22px;height:22px;color:var(--color-primary)}
+    .cert-text strong{display:block;font-size:var(--text-sm);color:#fff}
+    .cert-text span{font-size:var(--text-xs);color:rgba(255,255,255,.4)}
+    .rating-card{padding:var(--sp5);background:var(--color-dark-surface-2);border:1px solid rgba(255,255,255,.06);border-radius:var(--r-lg)}
+    .stars{display:flex;gap:2px;margin-bottom:var(--sp2)}
+    .stars span{color:#f0c040;font-size:1.1rem}
+
+    /* SECTIONS */
+    section{padding:var(--sp20) 0}
+    .section-label{display:inline-flex;align-items:center;gap:var(--sp2);padding:.35rem .8rem;border-radius:var(--r-full);background:var(--color-primary-soft);font-size:var(--text-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--sp4)}
+    .section-head{margin-bottom:var(--sp10)}
+    .section-head h2{font-family:var(--font-display);font-size:var(--text-2xl);margin-bottom:var(--sp4)}
+    .section-head p{color:var(--color-text-muted);font-size:var(--text-lg)}
+    .section-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp8);align-items:start}
+
+    /* LEISTUNGEN */
+    .leistungen-bg{background:var(--color-dark);color:#f0ead8}
+    .leistungen-bg .section-head h2{color:#fff}
+    .leistungen-bg .section-head p{color:rgba(240,234,216,.6)}
+    .leistungen-bg .section-label{background:rgba(196,122,30,.2);color:var(--color-primary)}
+    .leistungen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp4)}
+    .lcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:28px;padding:var(--sp7,1.75rem);transition:background var(--ease),transform var(--ease),box-shadow var(--ease)}
+    .lcard:hover{background:rgba(255,255,255,.07);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .lcard-icon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(196,122,30,.15);color:var(--color-primary);margin-bottom:var(--sp5)}
+    .lcard-icon svg{width:26px;height:26px}
+    .lcard h3{font-size:var(--text-lg);color:#fff;margin-bottom:var(--sp3)}
+    .lcard p{font-size:var(--text-sm);color:rgba(240,234,216,.55);line-height:1.6}
+
+    /* ZERTIFIKATE */
+    .zert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp4)}
+    .zert-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:22px;padding:var(--sp5);text-align:center;box-shadow:var(--shadow-sm)}
+    .zert-card .icon{width:48px;height:48px;border-radius:14px;background:var(--color-primary-soft);display:grid;place-items:center;margin:0 auto var(--sp3)}
+    .zert-card .icon svg{width:24px;height:24px;color:var(--color-primary)}
+    .zert-card strong{display:block;font-size:var(--text-sm);margin-bottom:var(--sp1)}
+    .zert-card span{font-size:var(--text-xs);color:var(--color-text-muted)}
+
+    /* UEBER UNS */
+    .timeline{position:relative;padding-left:var(--sp8)}
+    .timeline::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:linear-gradient(var(--color-primary),transparent)}
+    .titem{position:relative;margin-bottom:var(--sp8)}
+    .titem::before{content:'';position:absolute;left:calc(-2rem - 5px);top:6px;width:12px;height:12px;border-radius:50%;background:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-soft)}
+    .titem strong{display:block;font-size:var(--text-sm);font-weight:800;color:var(--color-primary);margin-bottom:var(--sp2)}
+    .titem p{color:var(--color-text-muted)}
+    .info-panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:28px;padding:var(--sp8);box-shadow:var(--shadow-sm)}
+    .info-row{display:flex;gap:var(--sp4);align-items:flex-start;padding:var(--sp4) 0;border-bottom:1px solid var(--color-border)}
+    .info-row:last-child{border-bottom:none;padding-bottom:0}
+    .info-icon{width:40px;height:40px;border-radius:var(--r-md);background:var(--color-primary-soft);display:grid;place-items:center;flex-shrink:0}
+    .info-icon svg{width:20px;height:20px;color:var(--color-primary)}
+    .info-label{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-faint);margin-bottom:var(--sp1)}
+    .info-value{font-size:var(--text-sm);font-weight:700}
+
+    /* KONTAKT */
+    .kontakt-bg{background:var(--color-dark);color:#f0ead8}
+    .kontakt-bg .section-head h2{color:#fff}
+    .kontakt-bg .section-head p{color:rgba(240,234,216,.6)}
+    .kontakt-bg .section-label{background:rgba(196,122,30,.2);color:var(--color-primary)}
+    .kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp8)}
+    .kcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:28px;padding:var(--sp8)}
+    .kcard h3{color:#fff;margin-bottom:var(--sp2)}
+    .kcard p{color:rgba(240,234,216,.55);margin-bottom:var(--sp6)}
+    .k-contact-item{display:flex;align-items:center;gap:var(--sp4);padding:var(--sp4);border-radius:var(--r-lg);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);margin-bottom:var(--sp3);text-decoration:none;transition:background var(--ease)}
+    .k-contact-item:hover{background:rgba(255,255,255,.08)}
+    .k-icon{width:44px;height:44px;border-radius:var(--r-md);background:rgba(196,122,30,.2);display:grid;place-items:center;flex-shrink:0}
+    .k-icon svg{width:20px;height:20px;color:var(--color-primary)}
+    .k-label{font-size:var(--text-xs);color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.04em}
+    .k-val{font-size:var(--text-sm);font-weight:700;color:#fff}
+    .map-wrap{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.07);height:320px}
+    .map-wrap iframe{width:100%;height:100%;border:0;filter:sepia(.3) contrast(.9)}
+
+    /* FOOTER */
+    footer{background:var(--color-dark);border-top:1px solid rgba(255,255,255,.06);padding:var(--sp10) 0 var(--sp12);color:rgba(240,234,216,.4);font-size:var(--text-sm)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp4)}
+    .footer-logo{color:#fff;font-weight:800}
+
+    /* REVEAL ANIMATIONS */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+    .reveal-delay-1{transition-delay:.1s}
+    .reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}
+    .reveal-delay-4{transition-delay:.4s}
+    .reveal-delay-5{transition-delay:.5s}
+
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes countup{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+    @media(max-width:1024px){
+      .hero-content,.section-split,.kontakt-grid{grid-template-columns:1fr}
+      .leistungen-grid{grid-template-columns:repeat(2,1fr)}
+      .zert-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-visual{display:none}
+      .hero{min-height:auto;padding:var(--sp20) 0 var(--sp12)}
+    }
+    @media(max-width:640px){
+      nav,.hdr-nav{display:none}
+      .leistungen-grid,.zert-grid,.hero-stats{grid-template-columns:1fr}
+      .kontakt-grid{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+  </style>
+</head>
+<body>
+<a href="#main" class="skip">Zum Inhalt springen</a>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="wrap hdr-inner">
+    <a href="#start" class="logo" aria-label="Pietsch Bauwerkserhaltung Startseite">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span>Pietsch <span style="color:var(--color-primary)">Bauwerkserhaltung</span></span>
+    </a>
+    <nav class="hdr-nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#zertifikate">Zertifikate</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="theme-btn" type="button" data-toggle-theme aria-label="Farbschema wechseln"></button>
+      <a href="tel:04083067​68" class="btn btn-primary">040 830 67 68</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="start">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-gradient"></div>
+  <div class="wrap hero-content" role="main" id="main">
+    <div>
+      <div class="hero-badge"><span></span>Fachbetrieb seit 1975</div>
+      <h1>Feuchte Wände? Wir lösen das dauerhaft.</h1>
+      <p class="hero-sub">Seit über 35 Jahren sind wir als traditioneller Familienbetrieb Ihr Partner gegen Feuchtigkeit, Schimmel und Bauschäden in Hamburg und Umgebung. TÜV-zertifiziert, erfahren, verlässlich.</p>
+      <div class="hero-ctas">
+        <a href="#kontakt" class="btn btn-primary">Kostenlose Beratung anfragen</a>
+        <a href="#leistungen" class="btn btn-ghost" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.15)">Leistungen ansehen</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>35+</strong><span>Jahre Erfahrung</span></div>
+        <div class="hero-stat"><strong>4,65★</strong><span>196 Bewertungen</span></div>
+        <div class="hero-stat"><strong>5×</strong><span>TÜV-zertifiziert</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card-stack">
+        <div class="hcard hcard-main">
+          <div class="hcard-main-bg"></div>
+          <div class="hcard-main-pattern">
+            <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+              <defs><pattern id="bricks" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="none" stroke="#c47a1e" stroke-width=".5"/><rect x="20" y="10" width="40" height="20" fill="none" stroke="#c47a1e" stroke-width=".5"/></pattern></defs>
+              <rect width="400" height="500" fill="url(#bricks)"/>
+            </svg>
+          </div>
+          <div class="hcard-main-content" style="padding:var(--sp6)">
+            <div style="display:flex;align-items:center;gap:var(--sp3);margin-bottom:var(--sp4)">
+              <div style="width:44px;height:44px;border-radius:12px;background:var(--color-primary);display:grid;place-items:center">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div style="color:#fff;font-weight:800">TÜV-zertifiziert</div>
+                <div style="font-size:var(--text-xs);color:rgba(255,255,255,.4)">Geprüfte Qualität</div>
+              </div>
+            </div>
+            <div class="rating-card">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <div style="color:#fff;font-weight:700;margin-bottom:var(--sp1)">4,65 / 5 Sterne</div>
+              <div style="font-size:var(--text-xs);color:rgba(255,255,255,.4)">aus 196 Kundenbewertungen</div>
+            </div>
+          </div>
+        </div>
+        <div class="hcard hcard-float">
+          <div class="cert-badge">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div class="cert-text">
+              <strong>HWK Hamburg</strong>
+              <span>Zertifizierter Fachbetrieb</span>
+            </div>
+          </div>
+        </div>
+        <div class="hcard hcard-float2">
+          <div class="cert-badge">
+            <div class="cert-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="cert-text">
+              <strong>Dauerhafter Erfolg</strong>
+              <span>Gewerkübergreifend</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="leistungen-bg">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-label">Was wir können</span>
+      <h2>Unsere Leistungen</h2>
+      <p>Gewerkübergreifendes Denken und Handeln sichert den dauerhaften Abdichtungserfolg auch bei Ihrem Objekt.</p>
+    </div>
+    <div class="leistungen-grid">
+      <div class="lcard reveal reveal-delay-1">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Horizontalsperren</h3>
+        <p>Nachträgliche Abdichtung gegen kapillaren Feuchtigkeitsaufstieg im Mauerwerk – mechanisch oder per Injektion mit Spezialgelverfahren.</p>
+      </div>
+      <div class="lcard reveal reveal-delay-2">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </div>
+        <h3>Kellerabdichtungen</h3>
+        <p>Abdichtung von Kellern von innen oder außen. Effektiver Schutz gegen eindringende Feuchtigkeit – auch nachträglich umsetzbar.</p>
+      </div>
+      <div class="lcard reveal reveal-delay-3">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h3>Mauerwerksanierung</h3>
+        <p>Beseitigung feuchtigkeitsbedingter Schäden am Mauerwerk. Frostschäden, Ausblühungen, Abplatzungen – wir lösen die Ursache, nicht nur die Symptome.</p>
+      </div>
+      <div class="lcard reveal reveal-delay-1">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>Rissinstandsetzung</h3>
+        <p>Fachgerechter Verschluss von Rissen im Mauerwerk und Beton. Verhindert weiteres Eindringen von Feuchtigkeit und strukturelle Folgeschäden.</p>
+      </div>
+      <div class="lcard reveal reveal-delay-2">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Schimmelpilzsanierung</h3>
+        <p>Professionelle und TÜV-zertifizierte Entfernung von Schimmelpilzbefall. Gewissenhafte Sanierung mit Beseitigung der Feuchtigkeitsursache.</p>
+      </div>
+      <div class="lcard reveal reveal-delay-3">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Schleierinjektion</h3>
+        <p>Innovative, nachträgliche Abdichtungsmethode: Acrylatgel wird über gleichmäßig platzierte Injektionspacker hinter das Mauerwerk verteilt.</p>
+      </div>
+    </div>
+    <div class="leistungen-grid" style="margin-top:var(--sp4)">
+      <div class="lcard reveal reveal-delay-1">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>Betoninstandsetzung</h3>
+        <p>Fachgerechte Reparatur von Betonschäden nach aktuellen Normen. TÜV-zertifiziert für nachhaltige Ergebnisse.</p>
+      </div>
+      <div class="lcard reveal reveal-delay-2">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Fassadensanierung & -schutz</h3>
+        <p>Sanierung und dauerhafter Schutz von Fassaden gegen Witterungseinflüsse, Algen-, Pilz- und Moosbefall sowie Säurefraß.</p>
+      </div>
+      <div class="lcard reveal reveal-delay-3">
+        <div class="lcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </div>
+        <h3>Weitere Leistungen</h3>
+        <p>Fußbodenbeschichtung, Balkoninstandsetzung, Wärmedämmung, Holzschutz, Natursteinsanierung und Innenabdichtung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZERTIFIKATE -->
+<section id="zertifikate">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-label">Nachgewiesene Qualität</span>
+      <h2>Zertifikate & Qualifikationen</h2>
+      <p>Nicht umsonst sind wir vom TÜV und der Handwerkskammer Hamburg zertifiziert. Die belegbare Qualität ist der Beweis: Bauwerkserhaltung ist Vertrauenssache.</p>
+    </div>
+    <div class="zert-grid">
+      <div class="zert-card reveal reveal-delay-1">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <strong>TÜV-Zertifikat</strong>
+        <span>Injektionstechnik</span>
+      </div>
+      <div class="zert-card reveal reveal-delay-2">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <strong>TÜV-Zertifikat</strong>
+        <span>Betoninstandsetzung</span>
+      </div>
+      <div class="zert-card reveal reveal-delay-3">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <strong>TÜV-Zertifikat</strong>
+        <span>Schimmelpilzbeseitigung</span>
+      </div>
+      <div class="zert-card reveal reveal-delay-4">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <strong>HWK Hamburg</strong>
+        <span>Zertifizierter Fachbetrieb</span>
+      </div>
+      <div class="zert-card reveal reveal-delay-1">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <strong>Sachkundenachweis</strong>
+        <span>Holzschutz am Bau</span>
+      </div>
+      <div class="zert-card reveal reveal-delay-2">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <strong>KMB-Schein</strong>
+        <span>Kunststoff-Modifizierte Bitumendickbeschichtung</span>
+      </div>
+      <div class="zert-card reveal reveal-delay-3" style="grid-column:span 2">
+        <div class="icon" style="margin-inline:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <strong>196 Kundenbewertungen · Ø 4,65 Sterne</strong>
+        <span>Jahrzehntelang bestätigte Qualität durch echte Kundenerfahrungen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section id="ueber-uns">
+  <div class="wrap section-split">
+    <div>
+      <div class="section-head reveal">
+        <span class="section-label">Unser Weg</span>
+        <h2>Seit 1975 in Schenefeld verwurzelt</h2>
+        <p>Kunststoffbau Pietsch GmbH ist ein traditioneller Familienbetrieb mit fast fünf Jahrzehnten Erfahrung in der Bauwerkserhaltung.</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="titem">
+          <strong>1975 — Gründung</strong>
+          <p>Hans-Dieter und Gabriele Pietsch gründen die G. Pietsch KG in Schenefeld bei Hamburg. Spezialisierung auf Abdichtungen und Beschichtungen im Hoch- und Tiefbau.</p>
+        </div>
+        <div class="titem">
+          <strong>1984 — Umfirmierung</strong>
+          <p>Aus der G. Pietsch KG wird die Kunststoffbau Pietsch GmbH. Der Firmensitz bleibt am Heisterweg 12 in Schenefeld. Der Bauhof befindet sich in Horst-Hahnenkamp.</p>
+        </div>
+        <div class="titem">
+          <strong>Heute — Über 35 Jahre Expertise</strong>
+          <p>Ein breiter Kundenkreis von Ämtern und Behörden über Kommunen und Hausverwaltungen bis zum privaten Immobilienbesitzer vertraut unserem Team.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="info-panel">
+        <div style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--sp6)">Unternehmensdaten</div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div>
+            <div class="info-label">Firma</div>
+            <div class="info-value">Kunststoffbau Pietsch GmbH</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="info-label">Adresse</div>
+            <div class="info-value">Heisterweg 12, 22869 Schenefeld / Hamburg</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg></div>
+          <div>
+            <div class="info-label">Telefon</div>
+            <div class="info-value"><a href="tel:04083067​68" style="color:var(--color-primary)">040 – 830 67 68</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div class="info-label">E-Mail</div>
+            <div class="info-value"><a href="mailto:info@pietsch-bauwerkserhaltung.de" style="color:var(--color-primary)">info@pietsch-bauwerkserhaltung.de</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div>
+            <div class="info-label">Fax</div>
+            <div class="info-value">040 – 839 17 40</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="kontakt-bg">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center;max-width:60ch;margin-inline:auto">
+      <span class="section-label">Kontakt aufnehmen</span>
+      <h2>Vermeiden Sie weiteren Ärger.</h2>
+      <p>Rufen Sie uns an oder schreiben Sie uns — wir melden uns kurzfristig bei Ihnen und besprechen die beste Lösung für Ihr Objekt.</p>
+    </div>
+    <div class="kontakt-grid">
+      <div class="kcard reveal">
+        <h3>Direkt erreichen</h3>
+        <p>Wir sind für Sie da — telefonisch, per Mail oder vor Ort in Schenefeld.</p>
+        <a href="tel:04083067​68" class="k-contact-item">
+          <div class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.61 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg></div>
+          <div><div class="k-label">Telefon</div><div class="k-val">040 – 830 67 68</div></div>
+        </a>
+        <a href="mailto:info@pietsch-bauwerkserhaltung.de" class="k-contact-item">
+          <div class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="k-label">E-Mail</div><div class="k-val">info@pietsch-bauwerkserhaltung.de</div></div>
+        </a>
+        <div class="k-contact-item" style="cursor:default">
+          <div class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="k-label">Adresse</div><div class="k-val">Heisterweg 12, 22869 Schenefeld</div></div>
+        </div>
+      </div>
+      <div class="kcard reveal reveal-delay-2">
+        <h3>So finden Sie uns</h3>
+        <p>Unser Büro und Bauhof befinden sich in Schenefeld bei Hamburg.</p>
+        <div class="map-wrap">
+          <iframe
+            title="Standort Pietsch Bauwerkserhaltung Schenefeld"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=9.85%2C53.59%2C9.91%2C53.63&layer=mapnik&marker=53.6155%2C9.8742"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+        <div style="margin-top:var(--sp4)">
+          <a href="https://www.openstreetmap.org/?mlat=53.6155&mlon=9.8742#map=15/53.6155/9.8742" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.12)">Karte groß öffnen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap footer-inner">
+    <span class="footer-logo">Pietsch <span style="color:var(--color-primary)">Bauwerkserhaltung</span></span>
+    <span>Kunststoffbau Pietsch GmbH · Heisterweg 12 · 22869 Schenefeld</span>
+    <span>Tel: 040 – 830 67 68 · info@pietsch-bauwerkserhaltung.de</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // THEME TOGGLE
+  const root=document.documentElement;
+  const btn=document.querySelector('[data-toggle-theme]');
+  let mode=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  const moonIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const sunIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  root.setAttribute('data-theme',mode);
+  if(btn){btn.innerHTML=mode==='dark'?sunIcon:moonIcon;btn.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';root.setAttribute('data-theme',mode);btn.innerHTML=mode==='dark'?sunIcon:moonIcon;});}
+
+  // SCROLL REVEAL
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+})();
+</script>
+</body>
+</html>
